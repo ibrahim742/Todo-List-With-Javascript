@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern To Do Workflow</title>
+
+  <!-- Font Google -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"> -->
+
+  <!-- Hubungkan file CSS -->
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <!-- HEADER INPUT -->
+  <div class="header">
+    <h2>Todo List | Ibrahim Setiawan | ibrahimsetiawan2000@gmail.com</h2>
+
+    <!-- Input teks tugas -->
+    <textarea id="taskInput" placeholder="Tulis tugas..."></textarea>
+
+    <!-- Input tanggal dan waktu -->
+    <input type="datetime-local" id="timeInput">
+
+    <!-- Tombol kontrol -->
+    <div class="controls">
+      <button onclick="addTask()">Tambah</button>
+      <button class="process" onclick="moveSelected('proses')">Proses</button>
+      <button class="done" onclick="moveSelected('selesai')">Selesai</button>
+      <button class="delete" onclick="moveSelected('deleted')">Delete</button>
+    </div>
+  </div>
+
+  <!-- AREA LIST -->
+  <div class="main">
+
+    <!-- Kolom To Do -->
+    <div class="card">
+      <h3>Catatan Daftar Kerja</h3>
+      <div id="todo"></div>
+    </div>
+
+    <!-- Kolom Workflow -->
+    <div class="card">
+      <h3>Alur Catatan</h3>
+      <div class="workflow-group">
+
+        <div>
+          <h4 style="color:#2196f3">Proses</h4>
+          <div id="proses"></div>
+        </div>
+
+        <div>
+          <h4 style="color:#158f03">Selesai</h4>
+          <div id="selesai"></div>
+        </div>
+
+        <div>
+          <h4>Deleted</h4>
+          <div id="deleted"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Hubungkan file JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

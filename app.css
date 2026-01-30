@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+
+/* Reset dasar dan font */
+* {
+  font-family: "Anonymous Pro", monospace;
+  box-sizing: border-box;
+}
+
+/* Background halaman */
+body {
+  background: linear-gradient(135deg, #1b40e3, #03d2fc);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* Card input atas */
+.header {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto auto 20px auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Input teks dan waktu */
+textarea, input[type="datetime-local"] {
+  width: 100%;
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  margin-top: 8px;
+}
+
+/* Tombol */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: #667eea;
+}
+
+button.process { background:#2196f3; }
+button.done { background:#158f03; }
+button.delete { background:#555; }
+
+/* Layout 2 kolom */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Card umum */
+.card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card h3{
+	align-items: center;
+}
+
+/* Grid workflow */
+.workflow-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* Tampilan item task */
+.task {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Isi task (judul + waktu) */
+.task-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Waktu kecil */
+.task-time {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Warna status */
+.proses { background: #97d4ff; }
+.selesai { background: #affbb4; }
+.deleted { text-decoration: line-through; color: gray; background: #f1f1f1; }
+
+/* Scroll */
+#todo { max-height: 350px; overflow-y: auto; }
+#proses, #selesai, #deleted { max-height: 300px; overflow-y: auto; }
+
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .main {
+    grid-template-columns: 1fr; /* jadi 1 kolom */
+  }
+
+  .workflow-group {
+    grid-template-columns: 1fr 1fr; /* 2 kolom */
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .controls {
+    flex-direction: column; /* tombol ke bawah */
+  }
+
+  .controls button {
+    width: 100%;
+  }
+
+  .workflow-group {
+    grid-template-columns: 1fr; /* semua kolom vertikal */
+  }
+
+  textarea, input[type="datetime-local"] {
+    font-size: 14px;
+  }
+
+  .task {
+    flex-direction: column;
+  }
+}
